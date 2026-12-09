@@ -49,16 +49,63 @@
   text-align: center;
 }
 
+.score-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.score-panel--game .lang-btn {
+  background: #e8f0fe;
+  border: 1px solid rgba(66, 133, 244, 0.28);
+  color: #1967d2;
+  cursor: pointer;
+  padding: 5px 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.score-panel--game .lang-btn:hover {
+  background-color: #d2e3fc;
+  transform: translateY(-1px);
+}
+
+.score-panel--game .lang-btn:active {
+  transform: scale(0.95);
+}
+
+.score-panel--game .guide-btn,
 .score-panel--game .restart {
   background: transparent;
   border: none;
   cursor: pointer;
   padding: 6px 8px;
   border-radius: 8px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.score-panel--game .guide-btn i {
+  font-size: 24px;
+  color: #5f6368;
+  transition: color 0.2s ease;
+}
+
+.score-panel--game .guide-btn:hover {
+  background-color: rgba(66, 133, 244, 0.12);
+  transform: translateY(-1px);
+}
+
+.score-panel--game .guide-btn:hover i {
+  color: #1a73e8;
 }
 
 .score-panel--game .restart:hover {
@@ -66,6 +113,7 @@
   transform: rotate(-25deg);
 }
 
+.score-panel--game .guide-btn:active,
 .score-panel--game .restart:active {
   transform: scale(0.94);
 }
@@ -149,6 +197,12 @@
   pointer-events: none;
 }
 
+.card img.hidden {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+}
+
 /* Mobile responsive adjustments */
 @media screen and (max-width: 540px) {
   .score-panel.score-panel--game {
@@ -163,6 +217,25 @@
 
   .score-value {
     font-size: 0.95rem;
+  }
+
+  .score-actions {
+    gap: 2px;
+  }
+
+  .score-panel--game .lang-btn {
+    padding: 4px 7px;
+    font-size: 0.72rem;
+  }
+
+  .score-panel--game .guide-btn,
+  .score-panel--game .restart {
+    padding: 4px 6px;
+  }
+
+  .score-panel--game .guide-btn i,
+  .score-panel--game .restart i {
+    font-size: 20px;
   }
 
   .deck {

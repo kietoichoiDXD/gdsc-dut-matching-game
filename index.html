@@ -7,13 +7,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="GDGoC - DUT Matching Game 5 Rounds" />
   <link rel="icon" href="assets/img/AnhCu/favicon.ico" type="image/x-icon" />
-  <link rel="stylesheet prefetch" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.1/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.1/css/font-awesome.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700;900&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/css/modal.css" />
-  <link rel="stylesheet" href="./assets/css/cards.css" />
   <link rel="stylesheet" href="./assets/css/style.css" />
-  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+  <link rel="stylesheet" href="./assets/css/cards.css" />
+  <link rel="stylesheet" href="./assets/css/modal.css" />
 </head>
 
 <body>
@@ -64,6 +63,95 @@
 
   </header>
 
+  <!-- Modal Chọn ngôn ngữ -->
+  <div class="modal" id="languageModal" aria-hidden="true">
+    <div class="modalContent language-content">
+      <div class="language-top-stripe" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="language-brand">
+        <img src="./assets/img/AnhMoi/devfest_logo.svg" alt="DevFest Logo" class="language-brand-logo" />
+        <span class="header-pill header-pill--accent">Agentic Era</span>
+      </div>
+
+      <div class="language-mascot-wrap" aria-hidden="true">
+        <div class="language-mascot-glow"></div>
+        <img src="./assets/img/Mascot/Mascot_08.png" alt="GDGoC DevFest Mascot" class="language-mascot-img" />
+        <img src="./assets/img/AnhCu/card.png" alt="" class="language-float-badge" />
+      </div>
+
+      <h2 class="language-title">
+        Choose Language <span class="language-title-sep">/</span> Chọn ngôn ngữ
+      </h2>
+      <p class="language-desc">
+        Welcome to <strong>GDGoC - DUT Matching Game</strong>!<br />
+        Chọn ngôn ngữ để bắt đầu thử thách trí nhớ.
+      </p>
+
+      <div class="language-options">
+        <button class="language-option-btn language-option-btn--vi" type="button" data-lang="vi">
+          <span class="language-code language-code--vi">VI</span>
+          <span class="language-option-text">
+            <span class="language-name">Tiếng Việt</span>
+            <span class="language-sub">Khám phá &amp; chơi ngay</span>
+          </span>
+        </button>
+        <button class="language-option-btn language-option-btn--en" type="button" data-lang="en">
+          <span class="language-code language-code--en">EN</span>
+          <span class="language-option-text">
+            <span class="language-name">English</span>
+            <span class="language-sub">Explore &amp; play now</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Hướng dẫn chơi -->
+  <div class="modal" id="guideModal" aria-hidden="true">
+    <div class="modalContent guide-content">
+      <span class="round-badge guide-badge" id="guideBadge">Hướng dẫn</span>
+      <h2 class="fun-fact-title" id="guideTitle">Cách chơi Matching Game</h2>
+      <ul class="guide-list">
+        <li>
+          <span class="guide-step guide-step--blue">1</span>
+          <span id="guideStep1">Chạm vào thẻ để lật và tìm các cặp hình giống nhau qua <strong>5 Round</strong> tăng dần
+            độ khó (từ 2
+            đến 5 cặp thẻ).</span>
+        </li>
+        <li>
+          <span class="guide-step guide-step--red">2</span>
+          <span id="guideStep2">Mỗi lượt lật <strong>2 thẻ</strong>: nếu trùng khớp, thẻ sẽ giữ mở; nếu khác nhau, thẻ
+            tự úp lại sau nửa
+            giây để bạn ghi nhớ.</span>
+        </li>
+        <li>
+          <span class="guide-step guide-step--yellow">3</span>
+          <span id="guideStep3">Đồng hồ bắt đầu tính từ lần lật đầu tiên, tạm dừng khi mở hộp quà <strong>Fun
+              Fact</strong> cuối mỗi
+            vòng và chạy tiếp khi bấm <strong>Tiếp tục Round sau</strong>.</span>
+        </li>
+        <li>
+          <span class="guide-step guide-step--green">4</span>
+          <span id="guideStep4">Hoàn thành cả 5 Round với <strong>tối đa 50 giây và 50 lần lật.</strong></span>
+        </li>
+      </ul>
+      <button class="next-round-btn guide-close-btn" id="closeGuideBtn" type="button">
+        Bắt đầu chơi
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Đếm ngược 5 giây trước khi bắt đầu -->
+  <div class="modal" id="countdownModal" aria-hidden="true">
+    <div class="modalContent countdown-content">
+      <span class="round-badge countdown-badge" id="countdownBadge">Chuẩn bị sẵn sàng</span>
+      <div class="countdown-circle" id="countdownNumber">5</div>
+      <p class="countdown-label" id="countdownLabel">Trò chơi sẽ bắt đầu sau...</p>
+    </div>
+  </div>
+
   <!-- Modal Hộp quà Fun Fact sau mỗi Round (1 -> 4) -->
   <div class="modal" id="funFactModal" aria-hidden="true">
     <div class="modalContent fun-fact-content">
@@ -100,7 +188,7 @@
         Matching <span style="color: #4285f4">G</span><span style="color: #ea4335">a</span><span
           style="color: #34a853">m</span><span style="color: #fbbc05">e</span>
       </h1>
-      <p class="subtitle">
+      <p class="subtitle" id="gameSubtitle">
         Hoàn thành 5 Round thử thách trí nhớ cùng GDGoC - DUT!
       </p>
       <div class="score-info">
@@ -120,10 +208,21 @@
             <span class="score-value timer-display">00:00.0</span>
           </div>
 
-          <button class="restart" id="restartBtn" type="button" title="Chơi lại từ Round 1"
-            aria-label="Chơi lại từ Round 1">
-            <i class="fa fa-repeat"></i>
-          </button>
+          <div class="score-actions">
+            <button class="lang-btn" id="langToggleBtn" type="button" title="Đổi ngôn ngữ / Switch language"
+              aria-label="Đổi ngôn ngữ / Switch language">
+              <i class="fa fa-globe" aria-hidden="true"></i>
+              <span id="langToggleText">VI</span>
+            </button>
+            <button class="guide-btn" id="guideBtn" type="button" title="Hướng dẫn cách chơi"
+              aria-label="Hướng dẫn cách chơi">
+              <i class="fa fa-question-circle"></i>
+            </button>
+            <button class="restart" id="restartBtn" type="button" title="Chơi lại từ Round 1"
+              aria-label="Chơi lại từ Round 1">
+              <i class="fa fa-repeat"></i>
+            </button>
+          </div>
         </section>
       </div>
     </div>
@@ -131,8 +230,6 @@
     <div class="deck" id="cardDeck"></div>
   </div>
 
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-  <script src="./assets/js/changeColor.js"></script>
   <script src="./assets/js/main.js"></script>
 </body>
 
